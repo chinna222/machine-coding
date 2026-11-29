@@ -12,4 +12,9 @@ export const questions = [
     title: 'Dashboard',
     Component: lazy(() => import('./components/dashboard/dashboard.jsx')),
   },
+  {
+    path: 'file-explorer',
+    title: 'File Explorer',
+    Component: lazy(() => import('./components/file-explorer/FileExplorer.jsx')),
+  },
 ]

@@ -1,0 +1,7 @@
+.selectedNode {
+  background-color: aliceblue;
+}
+
+.treeNode {
+  padding: 5px 0 5px 0;
+}
