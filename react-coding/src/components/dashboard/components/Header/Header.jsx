@@ -7,7 +7,7 @@ import {
 
 import styles from './header.module.css';
 
-export default function Header() {
+export default function Header({ isSidebarCollapsed, setIsSidebarCollapsed }) {
     return (
         <header className={styles.header}>
             <div className={styles.leftSection}>
@@ -15,6 +15,7 @@ export default function Header() {
                     type="button"
                     className={styles.iconButton}
                     aria-label="Toggle sidebar"
+                    onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
                 >
                     <Menu size={22} />
                 </button>
