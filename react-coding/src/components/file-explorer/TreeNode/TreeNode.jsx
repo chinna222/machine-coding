@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { INITIAL_NODES } from "../data.js";
+import { FileExplorerContext } from "../FileExplorerContext.js";
 import styles from "./TreeNode.module.css";
 
-function TreeNode({ nodeId, depth, selectedId, setSelectedId }) {
-  const node = INITIAL_NODES[nodeId];
+function TreeNode({ nodeId, depth }) {
+  const { nodes, selectedId, setSelectedId } = useContext(FileExplorerContext);
+  const node = nodes[nodeId];
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const clickHandler = () => {
@@ -35,13 +36,7 @@ function TreeNode({ nodeId, depth, selectedId, setSelectedId }) {
       >
         {node.type === "folder" &&
           node.childIds.map((id) => (
-            <TreeNode
-              key={id}
-              nodeId={id}
-              depth={depth + 1}
-              selectedId={selectedId}
-              setSelectedId={setSelectedId}
-            />
+            <TreeNode key={id} nodeId={id} depth={depth + 1} />
           ))}
       </div>
     </>
