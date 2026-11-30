@@ -1,5 +1,6 @@
 .fileExplorer {
-  max-width: 250px;
+  width: 250px;
+  overflow-y: auto;
   border-right: 1px solid gray;
   display: flex;
   flex-direction: column;

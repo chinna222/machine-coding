@@ -7,9 +7,11 @@ function TreeNode({ nodeId, depth, selectedId, setSelectedId }) {
   const node = INITIAL_NODES[nodeId];
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  const clickHandler = (e) => {
-    setSelectedId(e.target.dataset.nodeId);
-    setIsCollapsed(!isCollapsed);
+  const clickHandler = () => {
+    setSelectedId(nodeId);
+    if (node.type === "folder") {
+      setIsCollapsed(!isCollapsed);
+    }
   };
 
   return (
@@ -20,10 +22,17 @@ function TreeNode({ nodeId, depth, selectedId, setSelectedId }) {
         data-node-id={nodeId}
         style={{ paddingLeft: (depth + 1) * 16 }}
       >
-        {node.type === "folder" && <ChevronRight size={16} />}
-        {node.name}
+        {node.type === "folder" && (
+          <ChevronRight
+            className={`${styles.chevron} ${isCollapsed ? "" : styles.chevronOpen}`}
+            size={16}
+          />
+        )}
+        <span className={styles.nodeName}>{node.name}</span>
       </div>
-      <div className={`${styles.children} ${isCollapsed && styles.collapsed}`}>
+      <div
+        className={`${styles.children} ${isCollapsed ? styles.collapsed : ""}`}
+      >
         {node.type === "folder" &&
           node.childIds.map((id) => (
             <TreeNode
