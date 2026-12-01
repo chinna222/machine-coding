@@ -1,12 +1,38 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { FileExplorerContext } from "../FileExplorerContext.js";
 import styles from "./TreeNode.module.css";
 
 function TreeNode({ nodeId, depth }) {
-  const { nodes, selectedId, setSelectedId } = useContext(FileExplorerContext);
+  const {
+    nodes,
+    selectedId,
+    setSelectedId,
+    creating,
+    finishCreating,
+    cancelCreating,
+  } = useContext(FileExplorerContext);
   const node = nodes[nodeId];
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [draftName, setDraftName] = useState("");
+  const isCreatingHere = creating?.parentId === nodeId;
+
+  useEffect(() => {
+    if (isCreatingHere) setIsCollapsed(false);
+  }, [isCreatingHere]);
+
+  const submitName = (event) => {
+    event.preventDefault();
+    const trimmed = draftName.trim();
+    if (!trimmed) return;
+    finishCreating(trimmed);
+    setDraftName("");
+  };
+
+  const cancelName = () => {
+    setDraftName("");
+    cancelCreating();
+  };
 
   const clickHandler = () => {
     setSelectedId(nodeId);
@@ -34,6 +60,25 @@ function TreeNode({ nodeId, depth }) {
       <div
         className={`${styles.children} ${isCollapsed ? styles.collapsed : ""}`}
       >
+        {isCreatingHere && (
+          <form
+            onSubmit={submitName}
+            className={styles.treeNode}
+            style={{ paddingLeft: (depth + 2) * 16 }}
+          >
+            <input
+              value={draftName}
+              autoFocus
+              onChange={(event) => setDraftName(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") cancelName();
+              }}
+              placeholder={
+                creating.type === "file" ? "File name" : "Folder name"
+              }
+            />
+          </form>
+        )}
         {node.type === "folder" &&
           node.childIds.map((id) => (
             <TreeNode key={id} nodeId={id} depth={depth + 1} />

@@ -9,11 +9,27 @@ export default function FileExplorer() {
   const [nodes, setNodes] = useState(INITIAL_NODES);
   const [selectedId, setSelectedId] = useState(null);
   const [menu, setMenu] = useState(null);
+  const [creating, setCreating] = useState(null);
 
   const createNewFile = (name) => {};
   const createNewFolder = (name) => {};
   const renameNode = () => {};
   const deleteNode = () => {};
+
+  const startCreating = (type) => {
+    const target = nodes[menu.nodeId];
+    const parentId = target.type === "folder" ? target.id : target.parentId;
+    setCreating({ parentId, type });
+    setMenu(null);
+  };
+
+  const finishCreating = (name) => {
+    if (creating.type === "file") createNewFile(name);
+    else createNewFolder(name);
+    setCreating(null);
+  };
+
+  const cancelCreating = () => setCreating(null);
 
   const openMenu = (event) => {
     const row = event.target.closest("[data-node-id]");
@@ -48,7 +64,15 @@ export default function FileExplorer() {
 
   return (
     <FileExplorerContext.Provider
-      value={{ nodes, setNodes, selectedId, setSelectedId }}
+      value={{
+        nodes,
+        setNodes,
+        selectedId,
+        setSelectedId,
+        creating,
+        finishCreating,
+        cancelCreating,
+      }}
     >
       <div className={styles.fileExplorer} onContextMenu={openMenu}>
         <TreeNode nodeId={ROOT_ID} depth={0} />
@@ -56,8 +80,8 @@ export default function FileExplorer() {
           <ContextMenu
             x={menu.x}
             y={menu.y}
-            createNewFile={createNewFile}
-            createNewFolder={createNewFolder}
+            onNewFile={() => startCreating("file")}
+            onNewFolder={() => startCreating("folder")}
             renameNode={renameNode}
             deleteNode={deleteNode}
           />
