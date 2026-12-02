@@ -11,7 +11,24 @@ export default function FileExplorer() {
   const [menu, setMenu] = useState(null);
   const [creating, setCreating] = useState(null);
 
-  const createNewFile = (name) => {};
+  const createNewFile = (name, parentId) => {
+    if (!name || !parentId) return;
+    const id = name.split(".")[0];
+    const newFile = {
+      id: id,
+      name,
+      type: "file",
+      parentId,
+    };
+    setNodes((prev) => ({
+      ...prev,
+      [parentId]: {
+        ...prev[parentId],
+        childIds: [id, ...prev[parentId].childIds],
+      },
+      [id]: newFile,
+    }));
+  };
   const createNewFolder = (name) => {};
   const renameNode = () => {};
   const deleteNode = () => {};
@@ -24,7 +41,7 @@ export default function FileExplorer() {
   };
 
   const finishCreating = (name) => {
-    if (creating.type === "file") createNewFile(name);
+    if (creating.type === "file") createNewFile(name, creating.parentId);
     else createNewFolder(name);
     setCreating(null);
   };
