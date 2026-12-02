@@ -17,4 +17,9 @@ export const questions = [
     title: 'File Explorer',
     Component: lazy(() => import('./components/file-explorer/FileExplorer.jsx')),
   },
+  {
+    path: 'stylenest',
+    title: 'StyleNest',
+    Component: lazy(() => import('./components/stylenest/StyleNest.jsx')),
+  },
 ]

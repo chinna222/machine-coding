@@ -8,3 +8,53 @@
 *::after {
   box-sizing: border-box;
 }
+
+:root {
+  --color-primary: #4338ca;
+  --color-text-primary: #171717;
+  --color-text-secondary: #525252;
+  --color-text-muted: #737373;
+  --color-border: #e5e5e5;
+  --color-surface: #ffffff;
+  --color-background: #f5f5f5;
+
+  --font-family: "Noto Sans", sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+/* Why?
+
+Form controls can have browser-defined fonts and colors instead of inheriting them from their parent.
+
+font: inherit makes them inherit font properties such as font family, size, weight and line height. */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+/* This helps prevent large images from overflowing their containers. */
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* This gives keyboard users a visible indication of which interactive element currently has focus. The color is provisional; 
+we can adjust it according to the Figma design and contrast requirements. */
+
+/* :focus-visible {
+  outline: 2px solid #4338ca;
+  outline-offset: 4px;
+} */
