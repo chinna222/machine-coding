@@ -39,7 +39,7 @@ function printNumbersWithDelay4(num = 1) {
   }, 2000);
 }
 
-function delay(delay) {
+function delayFn(delay) {
   const promise = new Promise((resolve) => {
     setTimeout(() => {
       resolve();
@@ -50,9 +50,24 @@ function delay(delay) {
 
 async function printNumbersWithDelay5() {
   for (let i = 1; i <= 10; i++) {
-    await delay(2000);
+    await delayFn(2000);
     console.log(i);
   }
 }
 
-printNumbersWithDelay5();
+// printNumbersWithDelay5();
+
+async function repeat(cb, num, delay) {
+  for (let i = 0; i < num; i++) {
+    await delayFn(delay);
+    cb();
+  }
+}
+
+repeat(
+  () => {
+    console.log("Hello");
+  },
+  3,
+  2000,
+);
