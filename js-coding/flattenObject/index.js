@@ -4,14 +4,11 @@ function isObject(value) {
 
 function flattenObject(obj, res = {}, path = "") {
   for (let [key, value] of Object.entries(obj)) {
+    const currentPath = [path, key].filter(Boolean).join(".");
     if (isObject(value)) {
-      flattenObject(value, res, path ? path + "." + key : key);
+      flattenObject(value, res, currentPath);
     } else {
-      if (path === "") {
-        res[key] = value;
-      } else {
-        res[path + "." + key] = value;
-      }
+      res[currentPath] = value;
     }
   }
   return res;
