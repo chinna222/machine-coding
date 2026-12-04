@@ -31,4 +31,12 @@ function printNumbersWithDelay3() {
   }, 2000);
 }
 
-printNumbersWithDelay3();
+function printNumbersWithDelay4(num = 1) {
+  setTimeout(() => {
+    console.log(num);
+    const number = num + 1;
+    num < 10 && printNumbersWithDelay4(number);
+  }, 2000);
+}
+
+printNumbersWithDelay4();
