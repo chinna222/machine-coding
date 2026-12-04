@@ -39,4 +39,20 @@ function printNumbersWithDelay4(num = 1) {
   }, 2000);
 }
 
-printNumbersWithDelay4();
+function delay(delay) {
+  const promise = new Promise((resolve) => {
+    setTimeout(() => {
+      resolve();
+    }, delay);
+  });
+  return promise;
+}
+
+async function printNumbersWithDelay5(num) {
+  for (let i = 1; i <= 10; i++) {
+    await delay(2000);
+    console.log(i);
+  }
+}
+
+printNumbersWithDelay5();
