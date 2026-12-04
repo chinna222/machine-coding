@@ -3,14 +3,14 @@ function isObject(value) {
 }
 
 function flattenObject(obj, res = {}, path = "") {
-  for (let key in obj) {
-    if (isObject(obj[key])) {
-      flattenObject(obj[key], res, path ? path + "." + key : key);
+  for (let [key, value] of Object.entries(obj)) {
+    if (isObject(value)) {
+      flattenObject(value, res, path ? path + "." + key : key);
     } else {
       if (path === "") {
-        res[key] = obj[key];
+        res[key] = value;
       } else {
-        res[path + "." + key] = obj[key];
+        res[path + "." + key] = value;
       }
     }
   }
