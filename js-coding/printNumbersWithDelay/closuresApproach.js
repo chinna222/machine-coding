@@ -48,7 +48,7 @@ function delay(delay) {
   return promise;
 }
 
-async function printNumbersWithDelay5(num) {
+async function printNumbersWithDelay5() {
   for (let i = 1; i <= 10; i++) {
     await delay(2000);
     console.log(i);
