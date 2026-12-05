@@ -1,17 +1,63 @@
 function Task(taskFn) {
+  if (typeof taskFn !== "function") {
+    throw new TypeError("taskFn must be a function");
+  }
+
   this.status = "Pending";
   this.result = undefined;
-  if (typeof taskFn === "function" && this.status === "Pending") {
-    taskFn(this.complete.bind(this));
-  } else {
-    throw new TypeError("taskFn must be a function");
+  this.onFulfilledCallbacks = [];
+  this.onRejectedCallbacks = [];
+
+  const settle = (status, result) => {
+    if (this.status !== "Pending") return;
+
+    this.status = status;
+    this.result = result;
+
+    const callbacks =
+      status === "Completed"
+        ? this.onFulfilledCallbacks
+        : this.onRejectedCallbacks;
+
+    callbacks.forEach((cb) => cb(result));
+
+    this.onFulfilledCallbacks = [];
+    this.onRejectedCallbacks = [];
+  };
+
+  const complete = (result) => settle("Completed", result);
+
+  const reject = (error) => settle("Rejected", error);
+
+  try {
+    taskFn(complete, reject);
+  } catch (err) {
+    reject(err);
   }
 }
 
-Task.prototype.complete = function (result) {
-  if (this.status !== "Pending") return;
-  this.status = "Completed";
-  this.result = result;
+Task.prototype.then = function (onFulfilled, onRejected) {
+  if (this.status === "Completed") {
+    if (typeof onFulfilled === "function") {
+      onFulfilled(this.result);
+    }
+  } else if (this.status === "Rejected") {
+    if (typeof onRejected === "function") {
+      onRejected(this.result);
+    }
+  } else {
+    if (typeof onFulfilled === "function") {
+      this.onFulfilledCallbacks.push(onFulfilled);
+    }
+
+    if (typeof onRejected === "function") {
+      this.onRejectedCallbacks.push(onRejected);
+    }
+  }
+};
+
+Task.prototype.catch = function (onRejected) {
+  return this.then(undefined, onRejected);
 };
 
 Task.prototype.getStatus = function () {
@@ -21,12 +67,3 @@ Task.prototype.getStatus = function () {
 Task.prototype.getResult = function () {
   return this.result;
 };
-
-const task = new Task((resolve) => {
-  resolve("I am done");
-  resolve();
-  resolve();
-});
-
-const result = task.getResult();
-console.log("final Result", result, "status", task.getStatus());
