@@ -1,32 +1,33 @@
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useDebounce } from "./hooks/useDebounce";
 function AutoComplete() {
-  // input box
-  // track input state
-  // call api on input change then debounce it
-  // build results area
-  const [inputVal, setInputVal] = useState("");
-  const [searchResults, setSearchResults] = useState([]);
-  useEffect(() => {
-    if (!inputVal) return;
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState([]);
+
+  const fetchResults = useCallback(async (q) => {
     const url = new URL("https://dummyjson.com/products/search");
-    url.searchParams.set("q", inputVal);
+    url.searchParams.set("q", q);
     url.searchParams.set("limit", 10);
-    fetch(url)
-      .then((res) => {
-        return res.json();
-      })
-      .then((res) => {
-        console.log(res);
-        setSearchResults(res.products);
-      });
-  }, [inputVal]);
+    const res = await fetch(url);
+    const results = await res.json();
+    setResults(results.products);
+  }, []);
+  const debouncedFetch = useDebounce(fetchResults, 500);
+
+  useEffect(() => {
+    if (!query.trim()) {
+      setResults([]);
+      return;
+    }
+    debouncedFetch(query);
+  }, [query]);
   return (
     <>
-      <input value={inputVal} onChange={(e) => setInputVal(e.target.value)} />
+      <input value={query} onChange={(e) => setQuery(e.target.value)} />
       <div>
-        {searchResults.map((res) => {
-          return <div key={res.id}>{res.title}</div>;
-        })}
+        {results.map((result) => (
+          <div>{result.title}</div>
+        ))}
       </div>
     </>
   );
