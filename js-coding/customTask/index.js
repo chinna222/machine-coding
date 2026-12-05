@@ -19,7 +19,11 @@ function Task(taskFn) {
         ? this.onFulfilledCallbacks
         : this.onRejectedCallbacks;
 
-    callbacks.forEach((cb) => cb(result));
+    callbacks.forEach((cb) => {
+      queueMicrotask(() => {
+        cb(result);
+      });
+    });
 
     this.onFulfilledCallbacks = [];
     this.onRejectedCallbacks = [];
@@ -39,11 +43,15 @@ function Task(taskFn) {
 Task.prototype.then = function (onFulfilled, onRejected) {
   if (this.status === "Completed") {
     if (typeof onFulfilled === "function") {
-      onFulfilled(this.result);
+      queueMicrotask(() => {
+        onFulfilled(this.result);
+      });
     }
   } else if (this.status === "Rejected") {
     if (typeof onRejected === "function") {
-      onRejected(this.result);
+      queueMicrotask(() => {
+        onRejected(this.result);
+      });
     }
   } else {
     if (typeof onFulfilled === "function") {
