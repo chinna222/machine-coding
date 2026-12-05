@@ -22,4 +22,9 @@ export const questions = [
     title: 'StyleNest',
     Component: lazy(() => import('./components/stylenest/StyleNest.jsx')),
   },
+  {
+    path: 'autocomplete',
+    title: 'AutoComplete',
+    Component: lazy(() => import('../AutoComplete/AutoComplete.jsx')),
+  },
 ]
