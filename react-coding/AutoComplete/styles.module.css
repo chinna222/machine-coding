@@ -32,10 +32,30 @@
   overflow: hidden;
   top: 100%;
   padding: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 10;
 }
 
 .resultItem {
   padding: 5px 0;
   font-size: 16px;
   cursor: pointer;
+}
+
+.resultItem {
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.resultItem:hover,
+.activeItem {
+  background-color: #e8f4f8;
+}
+
+.inputContainer:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
