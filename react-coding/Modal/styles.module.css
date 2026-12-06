@@ -1,0 +1,72 @@
+.modalContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modalBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(500px, 90%);
+  background: white;
+  box-sizing: border-box;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+}
+
+.headerSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerSection h1 {
+  font-size: 24px;
+}
+
+.headerSection button {
+  font-size: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.actions button {
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 10px 16px;
+}
+
+.cancelButton {
+  border: 1px solid #e5e5e5;
+  color: #b1a0a0;
+  background: #fff;
+}
+
+.successButton {
+  background: red;
+  color: white;
+  border: none;
+}
+
+.actions button:hover {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.modalContainer p {
+  font-size: 18px;
+}

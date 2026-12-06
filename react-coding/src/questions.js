@@ -27,4 +27,9 @@ export const questions = [
     title: 'AutoComplete',
     Component: lazy(() => import('../AutoComplete/AutoComplete.jsx')),
   },
+  {
+    path: 'modal',
+    title: 'Modal',
+    Component: lazy(() => import('../Modal/ModalContainer.jsx')),
+  },
 ]
