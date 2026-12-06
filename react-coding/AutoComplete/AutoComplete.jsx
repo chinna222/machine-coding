@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { useDebounce } from "./hooks/useDebounce";
 import styles from "./styles.module.css";
 function AutoComplete() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
+  const isSelection = useRef(false);
 
   const fetchResults = useCallback(async (q, signal) => {
     const url = new URL("https://dummyjson.com/products/search");
@@ -22,7 +23,8 @@ function AutoComplete() {
   const debouncedFetch = useDebounce(fetchResults, 300);
 
   useEffect(() => {
-    if (!query.trim()) {
+    if (!query.trim() || isSelection.current) {
+      isSelection.current = false;
       setResults([]);
       return;
     }
@@ -33,6 +35,12 @@ function AutoComplete() {
       debouncedFetch.cancel();
     };
   }, [query]);
+
+  const selectResult = (id) => {
+    isSelection.current = true;
+    const selectedItem = results.find((res) => res.id === id);
+    setQuery(selectedItem.title);
+  };
   return (
     <div className={styles.searchContainer}>
       <input
@@ -42,9 +50,15 @@ function AutoComplete() {
         onChange={(e) => setQuery(e.target.value)}
       />
       {results.length > 0 ? (
-        <div className={styles.resultsContainer}>
+        <div onClick={selectResult} className={styles.resultsContainer}>
           {results.map((result) => (
-            <div className={styles.resultItem}>{result.title}</div>
+            <div
+              onClick={() => selectResult(result.id)}
+              key={result.id}
+              className={styles.resultItem}
+            >
+              {result.title}
+            </div>
           ))}
         </div>
       ) : null}

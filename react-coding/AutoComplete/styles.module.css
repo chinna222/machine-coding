@@ -2,14 +2,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 20px;
   position: relative;
+  max-width: 400px;
+  margin: 20px auto 0;
 }
 
 .inputContainer {
   padding: 10px 4px;
-  width: 400px;
   border-radius: 5px;
+  width: 100%;
   border: 2px solid #add8e6;
   color: #add8e6;
 }
@@ -24,18 +25,17 @@
 
 .resultsContainer {
   position: absolute;
-  min-height: fit-content;
-  width: 400px;
+  width: 100%;
   background: #ffffff;
   border-radius: 5px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   overflow: hidden;
-  top: 45px;
+  top: 100%;
   padding: 10px;
 }
 
 .resultItem {
   padding: 5px 0;
   font-size: 16px;
-  font-weight: 100;
+  cursor: pointer;
 }
