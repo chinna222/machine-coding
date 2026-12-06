@@ -8,11 +8,17 @@ function AutoComplete() {
     const url = new URL("https://dummyjson.com/products/search");
     url.searchParams.set("q", q);
     url.searchParams.set("limit", 10);
-    const res = await fetch(url, { signal });
-    const results = await res.json();
-    setResults(results.products);
+    try {
+      const res = await fetch(url, { signal });
+      const results = await res.json();
+      setResults(results.products);
+      if (!signal.aborted) {
+      }
+    } catch (err) {
+      console.log(err);
+    }
   }, []);
-  const debouncedFetch = useDebounce(fetchResults, 500);
+  const debouncedFetch = useDebounce(fetchResults, 300);
 
   useEffect(() => {
     if (!query.trim()) {
@@ -21,7 +27,10 @@ function AutoComplete() {
     }
     const controller = new AbortController();
     debouncedFetch(query, controller.signal);
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      debouncedFetch.cancel();
+    };
   }, [query]);
   return (
     <>
