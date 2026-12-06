@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useDebounce } from "./hooks/useDebounce";
+import { useOutsideClick } from "./hooks/useOutsideClick";
 import styles from "./styles.module.css";
 function AutoComplete() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const isSelection = useRef(false);
+  const containerRef = useRef(null);
 
   const fetchResults = useCallback(async (q, signal) => {
     const url = new URL("https://dummyjson.com/products/search");
@@ -20,6 +22,13 @@ function AutoComplete() {
       console.log(err);
     }
   }, []);
+
+  const handleOutsideClick = useCallback(() => {
+    setResults([]);
+  }, []);
+
+  useOutsideClick(containerRef, handleOutsideClick);
+
   const debouncedFetch = useDebounce(fetchResults, 300);
 
   useEffect(() => {
@@ -42,7 +51,7 @@ function AutoComplete() {
     setQuery(selectedItem.title);
   };
   return (
-    <div className={styles.searchContainer}>
+    <div ref={containerRef} className={styles.searchContainer}>
       <input
         placeholder="Start typing..."
         className={styles.inputContainer}
