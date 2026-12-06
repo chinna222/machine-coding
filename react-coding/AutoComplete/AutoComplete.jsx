@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useDebounce } from "./hooks/useDebounce";
+import styles from "./styles.module.css";
 function AutoComplete() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
@@ -11,8 +12,8 @@ function AutoComplete() {
     try {
       const res = await fetch(url, { signal });
       const results = await res.json();
-      setResults(results.products);
       if (!signal.aborted) {
+        setResults(results.products);
       }
     } catch (err) {
       console.log(err);
@@ -33,14 +34,21 @@ function AutoComplete() {
     };
   }, [query]);
   return (
-    <>
-      <input value={query} onChange={(e) => setQuery(e.target.value)} />
-      <div>
-        {results.map((result) => (
-          <div>{result.title}</div>
-        ))}
-      </div>
-    </>
+    <div className={styles.searchContainer}>
+      <input
+        placeholder="Start typing..."
+        className={styles.inputContainer}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      {results.length > 0 ? (
+        <div className={styles.resultsContainer}>
+          {results.map((result) => (
+            <div className={styles.resultItem}>{result.title}</div>
+          ))}
+        </div>
+      ) : null}
+    </div>
   );
 }
 

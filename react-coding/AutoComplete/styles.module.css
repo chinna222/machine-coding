@@ -1,0 +1,41 @@
+.searchContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  position: relative;
+}
+
+.inputContainer {
+  padding: 10px 4px;
+  width: 400px;
+  border-radius: 5px;
+  border: 2px solid #add8e6;
+  color: #add8e6;
+}
+
+.inputContainer::placeholder {
+  color: #add8e6;
+}
+
+.inputContainer:focus {
+  outline: none;
+}
+
+.resultsContainer {
+  position: absolute;
+  min-height: fit-content;
+  width: 400px;
+  background: #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  top: 45px;
+  padding: 10px;
+}
+
+.resultItem {
+  padding: 5px 0;
+  font-size: 16px;
+  font-weight: 100;
+}
