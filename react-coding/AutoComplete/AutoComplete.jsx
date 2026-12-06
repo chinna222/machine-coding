@@ -4,11 +4,11 @@ function AutoComplete() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
 
-  const fetchResults = useCallback(async (q) => {
+  const fetchResults = useCallback(async (q, signal) => {
     const url = new URL("https://dummyjson.com/products/search");
     url.searchParams.set("q", q);
     url.searchParams.set("limit", 10);
-    const res = await fetch(url);
+    const res = await fetch(url, { signal });
     const results = await res.json();
     setResults(results.products);
   }, []);
@@ -19,7 +19,9 @@ function AutoComplete() {
       setResults([]);
       return;
     }
-    debouncedFetch(query);
+    const controller = new AbortController();
+    debouncedFetch(query, controller.signal);
+    return () => controller.abort();
   }, [query]);
   return (
     <>
