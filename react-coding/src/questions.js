@@ -32,4 +32,9 @@ export const questions = [
     title: 'Modal',
     Component: lazy(() => import('../Modal/ModalContainer.jsx')),
   },
+  {
+    path: 'nested-comments',
+    title: 'Nested Comments',
+    Component: lazy(() => import('../NestedComments/CommentContainer.jsx')),
+  },
 ]
