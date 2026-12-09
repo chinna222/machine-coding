@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Comment from "./Comment";
+import styles from "./styles.module.css";
 
 const intialComments = [
   {
@@ -20,10 +21,12 @@ const intialComments = [
 function NestedComments() {
   const [comments, setComments] = useState(intialComments);
   return (
-    <div>
-      {comments?.map((comment) => {
-        return <Comment key={comment.id} comment={comment} depth={1} />;
-      })}
+    <div className={styles.page}>
+      <div className={styles.commentsContainer}>
+        {comments?.map((comment) => {
+          return <Comment key={comment.id} comment={comment} depth={1} />;
+        })}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,36 @@
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.commentsContainer {
+  margin: auto;
+  padding: 20px;
+  max-height: 700px;
+  width: min(90%, 800px);
+  overflow: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.commentBox {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.authorComment {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+}
