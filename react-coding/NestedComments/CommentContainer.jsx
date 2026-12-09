@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, createContext } from "react";
 import Comment from "./Comment";
 import styles from "./styles.module.css";
 
@@ -17,15 +17,24 @@ const intialComments = [
     ],
   },
 ];
+export const CommentsContext = createContext(null);
 
 function NestedComments() {
   const [comments, setComments] = useState(intialComments);
+
+  const addReply = (reply, id) => {
+    console.log("check add Reply", reply, id);
+  };
+  const editReply = (id) => {};
+  const deleteReply = (id) => {};
   return (
     <div className={styles.page}>
       <div className={styles.commentsContainer}>
-        {comments?.map((comment) => {
-          return <Comment key={comment.id} comment={comment} depth={1} />;
-        })}
+        <CommentsContext value={{ comments, addReply, editReply, deleteReply }}>
+          {comments?.map((comment) => {
+            return <Comment key={comment.id} comment={comment} depth={1} />;
+          })}
+        </CommentsContext>
       </div>
     </div>
   );
