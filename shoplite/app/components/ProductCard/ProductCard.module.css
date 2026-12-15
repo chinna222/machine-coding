@@ -14,6 +14,7 @@
 }
 
 .imageWrapper {
+  display: block;
   position: relative;
   height: 200px;
   background-color: #f9fafb;
@@ -32,6 +33,14 @@
   flex-direction: column;
   gap: 8px;
   flex: 1;
+}
+
+.titleLink {
+  text-decoration: none;
+}
+
+.titleLink:hover .title {
+  color: #2563eb;
 }
 
 .title {
