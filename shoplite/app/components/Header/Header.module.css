@@ -41,6 +41,11 @@
   color: #111827;
 }
 
+.headerLinks a.active {
+  color: #2563eb;
+  font-weight: 600;
+}
+
 .cartLink {
   display: inline-flex;
   align-items: center;

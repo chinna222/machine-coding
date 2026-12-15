@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FiShoppingCart } from "react-icons/fi";
+import Navigation from "./Navigation";
 import styles from "./Header.module.css";
 
 function Header() {
@@ -9,10 +10,7 @@ function Header() {
       <Link href="/" className={styles.logo}>
         Shop<span className={styles.logoAccent}>lite</span>
       </Link>
-      <div className={styles.headerLinks}>
-        <Link href="/">Home</Link>
-        <Link href="/products">Products</Link>
-      </div>
+      <Navigation />
       <Link href="/cart" aria-label="Cart" className={styles.cartLink}>
         <span className={styles.cartIconWrapper}>
           <FiShoppingCart className={styles.cartIcon} />
