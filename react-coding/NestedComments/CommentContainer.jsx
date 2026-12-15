@@ -22,6 +22,8 @@ export const CommentsContext = createContext(null);
 function NestedComments() {
   const [comments, setComments] = useState(intialComments);
 
+  fun;
+
   const addReply = (reply, id) => {
     console.log("check add Reply", reply, id);
   };
