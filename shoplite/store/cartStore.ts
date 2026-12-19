@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export type CartItem = {
   id: number;
@@ -78,7 +79,15 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
   }
 };
 
-export const useCartStore = create<CartStore>()((set) => ({
-  items: [],
-  dispatch: (action) => set((state) => cartReducer(state, action)),
-}));
+export const useCartStore = create<CartStore>()(
+  persist(
+    (set) => ({
+      items: [],
+      dispatch: (action) => set((state) => cartReducer(state, action)),
+    }),
+    {
+      name: "shoplite-cart",
+      partialize: (state) => ({ items: state.items }),
+    }
+  )
+);
