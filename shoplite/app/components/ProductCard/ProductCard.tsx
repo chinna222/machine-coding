@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import AddToCartButton from "../AddToCartButton/AddToCartButton";
 import styles from "./ProductCard.module.css";
 
 export interface Product {
   id: number;
   title: string;
+  description: string;
   price: number;
   rating: number;
+  stock: number;
   thumbnail: string;
 }
 
@@ -36,9 +39,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <span>{product.rating.toFixed(1)}</span>
         </div>
         <p className={styles.price}>${product.price.toFixed(2)}</p>
-        <button type="button" className={styles.addButton}>
-          Add to cart
-        </button>
+        <AddToCartButton product={product} />
       </div>
     </article>
   );

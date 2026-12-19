@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AddToCartButton from "@/app/components/AddToCartButton/AddToCartButton";
 import styles from "./ProductDetails.module.css";
 
 interface ProductDetail {
@@ -77,13 +78,17 @@ export default async function ProductDetails({
 
           <p className={styles.description}>{product.description}</p>
 
-          <button
-            type="button"
+          <AddToCartButton
+            product={{
+              id: product.id,
+              title: product.title,
+              description: product.description,
+              price: product.price,
+              stock: product.stock,
+              thumbnail: product.thumbnail,
+            }}
             className={styles.addButton}
-            disabled={!isInStock}
-          >
-            Add to cart
-          </button>
+          />
         </div>
       </div>
     </div>
