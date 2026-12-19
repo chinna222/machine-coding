@@ -15,22 +15,28 @@ interface ProductDetail {
   images?: string[];
 }
 
+const getProduct = async (id: string): Promise<ProductDetail> => {
+  "use cache";
+  console.log("Fetching product:", id);
+  const response = await fetch(`https://dummyjson.com/products/${id}`);
+
+  if (!response.ok) {
+    notFound();
+  }
+  return response.json();
+};
+
 export default async function ProductDetails({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const response = await fetch(`https://dummyjson.com/products/${id}`);
-
-  if (!response.ok) {
-    notFound();
-  }
-
-  const product: ProductDetail = await response.json();
+  const product: ProductDetail = await getProduct(id);
   const imageSrc = product.images?.[0] || product.thumbnail;
   const filledStars = Math.round(product.rating);
-  const stars = "★".repeat(filledStars) + "☆".repeat(Math.max(0, 5 - filledStars));
+  const stars =
+    "★".repeat(filledStars) + "☆".repeat(Math.max(0, 5 - filledStars));
   const isInStock = product.stock > 0;
 
   return (
