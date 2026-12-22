@@ -1,11 +1,19 @@
 import { Suspense } from "react";
 import ProductList from "./ProductList";
+import SearchBar from "./SearchBar";
 
-export default function ProductsPage() {
+export default function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
   return (
     <div>
+      <Suspense fallback={null}>
+        <SearchBar />
+      </Suspense>
       <Suspense fallback={<p>Loading products...</p>}>
-        <ProductList />
+        <ProductList searchParams={searchParams} />
       </Suspense>
     </div>
   );
