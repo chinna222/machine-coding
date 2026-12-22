@@ -6,11 +6,10 @@ import styles from "./ProductList.module.css";
 export default async function ProductList({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string | string[] }>;
 }) {
   const { q } = await searchParams;
-  const query = q?.trim();
-
+  const query = typeof q === "string" ? q.trim() : "";
   const url = query
     ? `https://dummyjson.com/products/search?q=${encodeURIComponent(query)}`
     : "https://dummyjson.com/products";

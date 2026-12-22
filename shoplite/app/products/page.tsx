@@ -5,7 +5,7 @@ import SearchBar from "./SearchBar";
 export default function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string | string[] }>;
 }) {
   return (
     <div>
