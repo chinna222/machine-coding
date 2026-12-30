@@ -10,6 +10,10 @@
   "editor.wordBasedSuggestions": "matchingDocuments",
   "javascript.suggest.enabled": true,
   "typescript.suggest.enabled": true,
+  "python.defaultInterpreterPath": "${workspaceFolder}/shoplite/shoplite-backend/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/shoplite/shoplite-backend"
+  ],
   "[css]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
