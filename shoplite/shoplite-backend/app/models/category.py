@@ -17,3 +17,5 @@ class Category(Base):
         ForeignKey("categories.id"),
         index=True,
     )
+
+    image_url: Mapped[str | None] = mapped_column(String(2048))

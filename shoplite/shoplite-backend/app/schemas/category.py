@@ -8,3 +8,4 @@ class CategoryResponse(BaseModel):
     name: str
     slug: str
     parent_id: int | None
+    image_url: str | None
