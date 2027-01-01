@@ -1,7 +1,14 @@
 from decimal import Decimal
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
+
+SortBy = Literal[
+    "price_asc",
+    "price_desc",
+    "title_asc",
+    "title_desc",
+]
 
 
 class ProductVariantResponse(BaseModel):
