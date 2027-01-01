@@ -1,0 +1,688 @@
+[
+  {
+    "title": "iPhone 13 Pro",
+    "brand": "Apple",
+    "category": "mobiles",
+    "description": "Apple smartphone with a premium design and multi-camera setup.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 6.1,
+      "display": "OLED"
+    },
+    "variants": [
+      {
+        "sku": "SMA-APP-IPH-123-V1",
+        "price": 93499,
+        "stock": 28,
+        "attributes": {
+          "ram_gb": 6,
+          "storage_gb": 128
+        }
+      },
+      {
+        "sku": "SMA-APP-IPH-123-V2",
+        "price": 107499,
+        "stock": 28,
+        "attributes": {
+          "ram_gb": 6,
+          "storage_gb": 256
+        }
+      }
+    ]
+  },
+  {
+    "title": "Oppo A57",
+    "brand": "Oppo",
+    "category": "mobiles",
+    "description": "Everyday Oppo smartphone for browsing, calling and casual photography.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 6.56,
+      "battery_mah": 5000
+    },
+    "variants": [
+      {
+        "sku": "SMA-OPP-OPP-125-V1",
+        "price": 21199,
+        "stock": 10,
+        "attributes": {
+          "ram_gb": 4,
+          "storage_gb": 64
+        }
+      },
+      {
+        "sku": "SMA-OPP-OPP-125-V2",
+        "price": 24399,
+        "stock": 9,
+        "attributes": {
+          "ram_gb": 4,
+          "storage_gb": 128
+        }
+      }
+    ]
+  },
+  {
+    "title": "Oppo F19 Pro Plus",
+    "brand": "Oppo",
+    "category": "mobiles",
+    "description": "Oppo handset suitable for everyday apps and photography.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 6.43,
+      "battery_mah": 4310
+    },
+    "variants": [
+      {
+        "sku": "SMA-OPP-OPP-126-V1",
+        "price": 33999,
+        "stock": 39,
+        "attributes": {
+          "ram_gb": 8,
+          "storage_gb": 128
+        }
+      },
+      {
+        "sku": "SMA-OPP-OPP-126-V2",
+        "price": 39099,
+        "stock": 39,
+        "attributes": {
+          "ram_gb": 8,
+          "storage_gb": 256
+        }
+      }
+    ]
+  },
+  {
+    "title": "Realme C35",
+    "brand": "Realme",
+    "category": "mobiles",
+    "description": "Budget Realme smartphone for everyday use.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 6.6,
+      "battery_mah": 5000
+    },
+    "variants": [
+      {
+        "sku": "SMA-REA-REA-128-V1",
+        "price": 12699,
+        "stock": 24,
+        "attributes": {
+          "ram_gb": 4,
+          "storage_gb": 64
+        }
+      },
+      {
+        "sku": "SMA-REA-REA-128-V2",
+        "price": 14599,
+        "stock": 24,
+        "attributes": {
+          "ram_gb": 6,
+          "storage_gb": 128
+        }
+      }
+    ]
+  },
+  {
+    "title": "Samsung Galaxy S8",
+    "brand": "Samsung",
+    "category": "mobiles",
+    "description": "Samsung Galaxy handset for everyday mobile use.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 5.8,
+      "display": "AMOLED"
+    },
+    "variants": [
+      {
+        "sku": "SMA-SAM-SAM-132-V1",
+        "price": 42499,
+        "stock": 0,
+        "attributes": {
+          "ram_gb": 4,
+          "storage_gb": 64
+        }
+      },
+      {
+        "sku": "SMA-SAM-SAM-132-V2",
+        "price": 48899,
+        "stock": 0,
+        "attributes": {
+          "ram_gb": 4,
+          "storage_gb": 128
+        }
+      }
+    ]
+  },
+  {
+    "title": "Samsung Galaxy S10",
+    "brand": "Samsung",
+    "category": "mobiles",
+    "description": "Samsung Galaxy smartphone with a high-resolution display.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 6.1,
+      "display": "AMOLED"
+    },
+    "variants": [
+      {
+        "sku": "SMA-SAM-SAM-133-V1",
+        "price": 59499,
+        "stock": 10,
+        "attributes": {
+          "ram_gb": 8,
+          "storage_gb": 128
+        }
+      },
+      {
+        "sku": "SMA-SAM-SAM-133-V2",
+        "price": 68399,
+        "stock": 9,
+        "attributes": {
+          "ram_gb": 8,
+          "storage_gb": 512
+        }
+      }
+    ]
+  },
+  {
+    "title": "Vivo S1",
+    "brand": "Vivo",
+    "category": "mobiles",
+    "description": "Vivo smartphone designed for everyday apps and media.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 6.38,
+      "battery_mah": 4500
+    },
+    "variants": [
+      {
+        "sku": "SMA-VIV-VIV-134-V1",
+        "price": 21199,
+        "stock": 25,
+        "attributes": {
+          "ram_gb": 4,
+          "storage_gb": 128
+        }
+      },
+      {
+        "sku": "SMA-VIV-VIV-134-V2",
+        "price": 24399,
+        "stock": 25,
+        "attributes": {
+          "ram_gb": 6,
+          "storage_gb": 128
+        }
+      }
+    ]
+  },
+  {
+    "title": "Apple MacBook Pro 14 Inch Space Grey",
+    "brand": "Apple",
+    "category": "laptops",
+    "description": "Space-grey Apple notebook designed for creative and development workflows.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 14,
+      "form_factor": "notebook"
+    },
+    "variants": [
+      {
+        "sku": "LAP-APP-APP-078-V1",
+        "price": 169999,
+        "stock": 12,
+        "attributes": {
+          "ram_gb": 16,
+          "storage_gb": 512
+        }
+      },
+      {
+        "sku": "LAP-APP-APP-078-V2",
+        "price": 195499,
+        "stock": 12,
+        "attributes": {
+          "ram_gb": 32,
+          "storage_gb": 1024
+        }
+      }
+    ]
+  },
+  {
+    "title": "Asus Zenbook Pro Dual Screen Laptop",
+    "brand": "Asus",
+    "category": "laptops",
+    "description": "Asus notebook with a secondary screen for multitasking.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 15.6,
+      "form_factor": "dual-screen"
+    },
+    "variants": [
+      {
+        "sku": "LAP-ASU-ASU-079-V1",
+        "price": 152999,
+        "stock": 23,
+        "attributes": {
+          "ram_gb": 16,
+          "storage_gb": 512
+        }
+      },
+      {
+        "sku": "LAP-ASU-ASU-079-V2",
+        "price": 175899,
+        "stock": 22,
+        "attributes": {
+          "ram_gb": 32,
+          "storage_gb": 1024
+        }
+      }
+    ]
+  },
+  {
+    "title": "Huawei Matebook X Pro",
+    "brand": "Huawei",
+    "category": "laptops",
+    "description": "Compact Huawei laptop for productivity on the go.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 13.9,
+      "form_factor": "notebook"
+    },
+    "variants": [
+      {
+        "sku": "LAP-HUA-HUA-080-V1",
+        "price": 118999,
+        "stock": 38,
+        "attributes": {
+          "ram_gb": 8,
+          "storage_gb": 256
+        }
+      },
+      {
+        "sku": "LAP-HUA-HUA-080-V2",
+        "price": 136799,
+        "stock": 37,
+        "attributes": {
+          "ram_gb": 16,
+          "storage_gb": 512
+        }
+      }
+    ]
+  },
+  {
+    "title": "Lenovo Yoga 920",
+    "brand": "Lenovo",
+    "category": "laptops",
+    "description": "Flexible Lenovo convertible notebook for work and media.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 13.9,
+      "form_factor": "convertible"
+    },
+    "variants": [
+      {
+        "sku": "LAP-LEN-LEN-081-V1",
+        "price": 93499,
+        "stock": 20,
+        "attributes": {
+          "ram_gb": 8,
+          "storage_gb": 256
+        }
+      },
+      {
+        "sku": "LAP-LEN-LEN-081-V2",
+        "price": 107499,
+        "stock": 20,
+        "attributes": {
+          "ram_gb": 16,
+          "storage_gb": 512
+        }
+      }
+    ]
+  },
+  {
+    "title": "New DELL XPS 13 9300 Laptop",
+    "brand": "Dell",
+    "category": "laptops",
+    "description": "Compact Dell XPS notebook for office and development tasks.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp",
+    "specifications": {
+      "screen_size_in": 13.4,
+      "form_factor": "notebook"
+    },
+    "variants": [
+      {
+        "sku": "LAP-DEL-DEL-082-V1",
+        "price": 127499,
+        "stock": 37,
+        "attributes": {
+          "ram_gb": 8,
+          "storage_gb": 256
+        }
+      },
+      {
+        "sku": "LAP-DEL-DEL-082-V2",
+        "price": 146599,
+        "stock": 37,
+        "attributes": {
+          "ram_gb": 16,
+          "storage_gb": 512
+        }
+      }
+    ]
+  },
+  {
+    "title": "Blue & Black Check Shirt",
+    "brand": "Fashion Trends",
+    "category": "men",
+    "description": "Blue and black checked shirt for casual outfits.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp",
+    "specifications": {
+      "pattern": "check",
+      "fabric": "cotton blend"
+    },
+    "variants": [
+      {
+        "sku": "MEN-FAS-BLU-083-V1",
+        "price": 2499,
+        "stock": 19,
+        "attributes": {
+          "size": "M",
+          "color": "blue-black"
+        }
+      },
+      {
+        "sku": "MEN-FAS-BLU-083-V2",
+        "price": 2499,
+        "stock": 19,
+        "attributes": {
+          "size": "L",
+          "color": "blue-black"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Gigabyte Aorus Men Tshirt",
+    "brand": "Gigabyte",
+    "category": "men",
+    "description": "Casual graphic Aorus T-shirt.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/thumbnail.webp",
+    "specifications": {
+      "pattern": "graphic",
+      "fabric": "cotton"
+    },
+    "variants": [
+      {
+        "sku": "MEN-GIG-GIG-084-V1",
+        "price": 2099,
+        "stock": 45,
+        "attributes": {
+          "size": "M"
+        }
+      },
+      {
+        "sku": "MEN-GIG-GIG-084-V2",
+        "price": 2099,
+        "stock": 45,
+        "attributes": {
+          "size": "L"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Man Plaid Shirt",
+    "brand": "Classic Wear",
+    "category": "men",
+    "description": "Classic plaid shirt for everyday wear.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/thumbnail.webp",
+    "specifications": {
+      "pattern": "plaid",
+      "fabric": "cotton blend"
+    },
+    "variants": [
+      {
+        "sku": "MEN-CLA-PLA-085-V1",
+        "price": 2999,
+        "stock": 41,
+        "attributes": {
+          "size": "M"
+        }
+      },
+      {
+        "sku": "MEN-CLA-PLA-085-V2",
+        "price": 2999,
+        "stock": 41,
+        "attributes": {
+          "size": "XL"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Man Short Sleeve Shirt",
+    "brand": "Casual Comfort",
+    "category": "men",
+    "description": "Easy-to-wear short-sleeve casual shirt.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/thumbnail.webp",
+    "specifications": {
+      "sleeve": "short",
+      "fabric": "cotton blend"
+    },
+    "variants": [
+      {
+        "sku": "MEN-CAS-SHO-086-V1",
+        "price": 1699,
+        "stock": 1,
+        "attributes": {
+          "size": "S"
+        }
+      },
+      {
+        "sku": "MEN-CAS-SHO-086-V2",
+        "price": 1699,
+        "stock": 1,
+        "attributes": {
+          "size": "M"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Black Women's Gown",
+    "brand": null,
+    "category": "women",
+    "description": "Black gown for evening and occasion wear.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/thumbnail.webp",
+    "specifications": {
+      "occasion": "evening",
+      "style": "gown"
+    },
+    "variants": [
+      {
+        "sku": "WOM-BRD-BLA-177-V1",
+        "price": 10999,
+        "stock": 13,
+        "attributes": {
+          "size": "S",
+          "color": "black"
+        }
+      },
+      {
+        "sku": "WOM-BRD-BLA-177-V2",
+        "price": 10999,
+        "stock": 12,
+        "attributes": {
+          "size": "M",
+          "color": "black"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Corset Leather With Skirt",
+    "brand": null,
+    "category": "women",
+    "description": "Corset and skirt outfit for statement styling.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/thumbnail.webp",
+    "specifications": {
+      "style": "corset set",
+      "occasion": "party"
+    },
+    "variants": [
+      {
+        "sku": "WOM-BRD-COR-178-V1",
+        "price": 7599,
+        "stock": 15,
+        "attributes": {
+          "size": "S"
+        }
+      },
+      {
+        "sku": "WOM-BRD-COR-178-V2",
+        "price": 7599,
+        "stock": 15,
+        "attributes": {
+          "size": "M"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Corset With Black Skirt",
+    "brand": null,
+    "category": "women",
+    "description": "Corset outfit paired with a black skirt.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/thumbnail.webp",
+    "specifications": {
+      "style": "corset set",
+      "occasion": "party"
+    },
+    "variants": [
+      {
+        "sku": "WOM-BRD-COR-179-V1",
+        "price": 6799,
+        "stock": 17,
+        "attributes": {
+          "size": "M"
+        }
+      },
+      {
+        "sku": "WOM-BRD-COR-179-V2",
+        "price": 6799,
+        "stock": 16,
+        "attributes": {
+          "size": "L"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dress Pea",
+    "brand": null,
+    "category": "women",
+    "description": "Dress for casual and occasion styling.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/thumbnail.webp",
+    "specifications": {
+      "style": "dress",
+      "occasion": "casual"
+    },
+    "variants": [
+      {
+        "sku": "WOM-BRD-DRE-180-V1",
+        "price": 4199,
+        "stock": 3,
+        "attributes": {
+          "size": "S"
+        }
+      },
+      {
+        "sku": "WOM-BRD-DRE-180-V2",
+        "price": 4199,
+        "stock": 3,
+        "attributes": {
+          "size": "M"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Boxed Blender",
+    "brand": null,
+    "category": "home-appliances",
+    "description": "Countertop blender for smoothies and kitchen preparation.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/thumbnail.webp",
+    "specifications": {
+      "appliance_type": "blender",
+      "power_w": 500,
+      "capacity_l": 1.5
+    },
+    "variants": [
+      {
+        "sku": "KIT-BRD-BOX-051-V1",
+        "price": 3399,
+        "stock": 9,
+        "attributes": {}
+      }
+    ]
+  },
+  {
+    "title": "Electric Stove",
+    "brand": null,
+    "category": "home-appliances",
+    "description": "Electric cooktop for convenient everyday cooking.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/thumbnail.webp",
+    "specifications": {
+      "appliance_type": "cooktop",
+      "power_w": 1500
+    },
+    "variants": [
+      {
+        "sku": "KIT-BRD-ELE-056-V1",
+        "price": 4199,
+        "stock": 21,
+        "attributes": {}
+      }
+    ]
+  },
+  {
+    "title": "Hand Blender",
+    "brand": null,
+    "category": "home-appliances",
+    "description": "Handheld blender for mixing and pureeing ingredients.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/hand-blender/thumbnail.webp",
+    "specifications": {
+      "appliance_type": "hand blender",
+      "power_w": 300
+    },
+    "variants": [
+      {
+        "sku": "KIT-BRD-HAN-061-V1",
+        "price": 2999,
+        "stock": 84,
+        "attributes": {}
+      }
+    ]
+  },
+  {
+    "title": "Microwave Oven",
+    "brand": null,
+    "category": "home-appliances",
+    "description": "Microwave oven for reheating and everyday meal preparation.",
+    "thumbnail": "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/thumbnail.webp",
+    "specifications": {
+      "appliance_type": "microwave",
+      "power_w": 800,
+      "capacity_l": 20
+    },
+    "variants": [
+      {
+        "sku": "KIT-BRD-MIC-066-V1",
+        "price": 7599,
+        "stock": 59,
+        "attributes": {}
+      }
+    ]
+  }
+]

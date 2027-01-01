@@ -1,31 +1,44 @@
 import math
 
-from app.data.products import products
-from app.schemas.product import ProductCreate, ProductUpdate
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.models.product import Product
+from app.models.product_variant import ProductVariant
 
 
 def list_products(
-    category: str | None = None,
+    db: Session,
     q: str | None = None,
     limit: int = 10,
     page: int = 1,
 ):
-    results = products
-    category = (category or "").strip().lower()
-    q = (q or "").strip().lower()
+    stmt = (
+        select(
+            Product.id,
+            Product.title,
+            Product.brand,
+            Product.category_id,
+            Product.thumbnail,
+            func.min(ProductVariant.price).label("price"),
+            func.sum(ProductVariant.stock).label("stock"),
+        )
+        .join(ProductVariant, Product.id == ProductVariant.product_id)
+        .group_by(Product.id)
+    )
 
-    if category:
-        results = [p for p in results if p["category"].lower() == category]
-    if q:
-        results = [p for p in results if q in p["title"].lower()]
+    if q and q.strip():
+        stmt = stmt.where(Product.title.ilike(f"%{q.strip()}%"))
 
-    total = len(results)
-    start = (page - 1) * limit
-    end = start + limit
-    total_pages = math.ceil(total / limit)
+    count_stmt = select(func.count()).select_from(stmt.subquery())
+    total = db.scalar(count_stmt) or 0
+    total_pages = math.ceil(total / limit) if total > 0 else 0
+
+    stmt = stmt.order_by(Product.id).offset((page - 1) * limit).limit(limit)
+    items = db.execute(stmt).mappings().all()
 
     return {
-        "products": results[start:end],
+        "items": items,
         "total": total,
         "page": page,
         "limit": limit,
@@ -33,35 +46,7 @@ def list_products(
     }
 
 
-def get_product_by_id(product_id: int):
-    for product in products:
-        if product["id"] == product_id:
-            return product
-
-    return None
-
-
-def create_product(product: ProductCreate):
-    new_id = max((p["id"] for p in products), default=0) + 1
-    new_product = {"id": new_id, **product.model_dump()}
-    products.append(new_product)
-    return new_product
-
-
-def update_product(product_id: int, product_update: ProductUpdate):
-    product = get_product_by_id(product_id)
-    if product is None:
-        return None
-
-    updates = product_update.model_dump(exclude_unset=True)
-    product.update(updates)
+def get_product_by_id(db: Session, product_id: int):
+    product = db.get(Product, product_id)
+    print(product)
     return product
-
-
-def delete_product(product_id: int) -> bool:
-    for index, product in enumerate(products):
-        if product["id"] == product_id:
-            products.pop(index)
-            return True
-
-    return False
